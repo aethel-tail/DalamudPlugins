@@ -3,15 +3,12 @@ name: Regenerate PluginMaster
 # Triggered by the plugin repos' release workflows (they bump the manifest version in this repo,
 # and that push lands here) and by any other push — that is what makes version updates instant.
 #
-# The schedule exists for DownloadCount only: GitHub has no "release asset downloaded" event, so
-# the counts in pluginmaster.json can only be refreshed by polling. Versions never wait for it.
-# Manual runs: Actions -> Regenerate PluginMaster -> Run workflow.
+# DownloadCount is not refreshed on a schedule (GitHub has no "release asset downloaded" event);
+# refresh it manually: Actions -> Regenerate PluginMaster -> Run workflow.
 
 on:
   workflow_dispatch:
   push:
-  schedule:
-    - cron: '11 4 * * *'
 
 concurrency: regenerate
 
@@ -29,7 +26,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
-          python-version: '3.8'
+          python-version: '3.13'
           cache: 'pip'
 
       - name: Generate and push PluginMaster
